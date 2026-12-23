@@ -1,0 +1,8 @@
+{
+  "name": "Music Staff Paper Generator",
+  "description": "Customize staff layout, clefs, spacing, header & print styles",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
