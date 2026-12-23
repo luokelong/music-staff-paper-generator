@@ -536,7 +536,6 @@ export function MusicStaffCanvas({
     <>
       {pages.map((pageNumber, pageIndex) => {
         const isFirstPage = pageNumber === 1;
-        const isLastPage = pageNumber === pageCount;
 
         // Calculate top clearance cleanly per page so clefs never cross 36pt safe margin
         let headerClearanceY = marginPt + 6;
@@ -729,8 +728,6 @@ export function MusicStaffCanvas({
               {Array.from({ length: stavesPerPage }, (_, sysIdx) => {
                 const sysTopY = finalTopY + sysIdx * systemStep;
                 const sysBottomY = sysTopY + finalSystemH;
-                const isFinalSystem =
-                  isLastPage && sysIdx === stavesPerPage - 1;
 
                 const showLeftBar = isGrand || barlineStyle !== 'open';
                 const showRightBar = barlineStyle !== 'open';
@@ -783,9 +780,9 @@ export function MusicStaffCanvas({
                     {showLeftBar ? (
                       <line
                         x1={staffLeftX}
-                        y1={sysTopY}
+                        y1={sysTopY - 0.3}
                         x2={staffLeftX}
-                        y2={sysBottomY}
+                        y2={sysBottomY + 0.3}
                         stroke={palette.barlineStroke}
                         strokeWidth={isGrand ? 0.95 : 0.8}
                       />
@@ -861,37 +858,16 @@ export function MusicStaffCanvas({
                         })
                       : null}
 
-                    {/* Closing Barline (Classic Thin-Thick Final Double Barline on Last System) */}
+                    {/* Closing Barline */}
                     {showRightBar ? (
-                      isFinalSystem ? (
-                        <g>
-                          <line
-                            x1={staffRightX - 3.8}
-                            y1={sysTopY}
-                            x2={staffRightX - 3.8}
-                            y2={sysBottomY}
-                            stroke={palette.barlineStroke}
-                            strokeWidth={0.7}
-                          />
-                          <line
-                            x1={staffRightX - 1.1}
-                            y1={sysTopY}
-                            x2={staffRightX - 1.1}
-                            y2={sysBottomY}
-                            stroke={palette.barlineStroke}
-                            strokeWidth={2.2}
-                          />
-                        </g>
-                      ) : (
-                        <line
-                          x1={staffRightX}
-                          y1={sysTopY}
-                          x2={staffRightX}
-                          y2={sysBottomY}
-                          stroke={palette.barlineStroke}
-                          strokeWidth={0.8}
-                        />
-                      )
+                      <line
+                        x1={staffRightX}
+                        y1={sysTopY - 0.3}
+                        x2={staffRightX}
+                        y2={sysBottomY + 0.3}
+                        stroke={palette.barlineStroke}
+                        strokeWidth={0.8}
+                      />
                     ) : null}
                   </g>
                 );
